@@ -1,0 +1,83 @@
+# Example project configuration: ReVine Churches
+# This is a sample configuration for scraping church information
+
+project:
+  name: "ReVine Churches"
+  description: "Scrape church information for ReVine Digital"
+  version: "1.0"
+
+# Scraping strategy
+scraping:
+  strategy:
+    google_search:
+      enabled: true
+      keywords:
+        - "Seventhday Adventist Churches in North America"
+        - "Seventhday Adventist Churches in the United States"
+        - "Seventhday Adventist Churches in Canada"
+      expand_keywords: true  # Use LLM to expand keywords
+      max_results: 50
+    
+    google_maps:
+      enabled: true
+      query: "sda churches"
+      location: "California, USA"
+      max_results: 30
+  
+  # Specific URLs to scrape (optional)
+  urls:
+    - url: "https://example.com/churches"
+      selectors:
+        name: "h1.title"
+        address: ".address"
+        phone: ".phone"
+  
+  # Enrichment options
+  enrichment:
+    visit_websites: true
+    extract_contacts: true
+    find_emails: true
+
+# Data schema
+data_schema:
+  required_fields:
+    - name
+    - url
+  field_types:
+    name: str
+    url: str
+    email: str
+    phone: str
+    address: str
+    description: str
+  string_fields:
+    - name
+    - address
+    - description
+  date_fields: []
+
+# Quality requirements
+quality:
+  min_completeness: 0.6  # At least 60% of fields must be filled
+
+# LLM configuration (overrides global)
+llm:
+  provider: gemini
+  model: gemini-pro
+  # api_key: set via GEMINI_API_KEY environment variable
+
+# Export configuration
+export:
+  csv:
+    enabled: true
+    output_directory: output/
+  google_sheets:
+    enabled: true
+    # credentials_path: set in settings.yaml or here
+    spreadsheet_id: null  # null = create new spreadsheet
+
+# Performance settings (overrides global)
+performance:
+  timeout: 30
+  rate_limit: 15  # Be respectful
+

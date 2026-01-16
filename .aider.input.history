@@ -1,0 +1,43 @@
+
+# 2026-01-16 03:06:20.536271
++y
+
+# 2026-01-16 03:08:46.384651
++
++Read PROJECT_SPEC.md in the current directory.
++
++Build the Universal Scraper Agent following that specification exactly.
++
++Start by creating:
++1. requirements.txt with all Python dependencies
++2. core/agent.py - the main orchestrator
++3. core/__init__.py - make it a proper package
++
++After each file, commit to git with a clear message.
++
++Work step by step. Show me what you're doing.
++
++Start now.
+
+# 2026-01-16 03:12:06.251444
++nn
+
+# 2026-01-16 03:12:08.714887
++n
+
+# 2026-01-16 03:13:28.739167
++
++Read PROJECT_SPEC.md in the current directory.
++
++Build the Universal Scraper Agent following that specification exactly.
++
++Start by creating:
++1. requirements.txt with all Python dependencies
++2. core/agent.py - the main orchestrator
++3. core/__init__.py - make it a proper package
++
++After each file, commit to git with a clear message.
++
++Work step by step. Show me what you're doing.
++
++Start now.

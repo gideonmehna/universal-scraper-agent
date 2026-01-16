@@ -1,0 +1,69 @@
+# Example project configuration template
+# Copy and modify this for your own projects
+
+project:
+  name: "Example Project"
+  description: "Example scraping project"
+  version: "1.0"
+
+# Scraping strategy
+scraping:
+  strategy:
+    google_search:
+      enabled: true
+      keywords:
+        - "example keyword 1"
+        - "example keyword 2"
+      expand_keywords: false
+      max_results: 10
+    
+    google_maps:
+      enabled: false
+      query: ""
+      location: ""
+      max_results: 10
+  
+  # Specific URLs to scrape
+  urls: []
+  
+  # Enrichment options
+  enrichment:
+    visit_websites: true
+    extract_contacts: true
+    find_emails: false
+
+# Data schema - define what fields you expect
+data_schema:
+  required_fields:
+    - name
+  field_types:
+    name: str
+    url: str
+    email: str
+  string_fields:
+    - name
+  date_fields: []
+
+# Quality requirements
+quality:
+  min_completeness: 0.5
+
+# LLM configuration
+llm:
+  provider: gemini
+  model: gemini-pro
+
+# Export configuration
+export:
+  csv:
+    enabled: true
+    output_directory: output/
+  google_sheets:
+    enabled: false
+    spreadsheet_id: null
+
+# Performance settings
+performance:
+  timeout: 30
+  rate_limit: 20
+

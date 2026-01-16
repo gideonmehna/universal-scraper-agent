@@ -1,0 +1,36 @@
+# Global settings for Universal Scraper Agent
+
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  directory: logs/
+
+performance:
+  default_timeout: 30  # seconds
+  default_rate_limit: 20  # requests per minute
+  cache_enabled: true
+  cache_ttl: 3600  # seconds (1 hour)
+
+# LLM Configuration (can be overridden in project configs)
+llm:
+  provider: gemini  # gemini or claude
+  # API keys should be set via environment variables:
+  # GEMINI_API_KEY or ANTHROPIC_API_KEY
+
+# Database (optional - for caching)
+database:
+  enabled: false
+  host: localhost
+  port: 5432
+  name: scraper_cache
+  user: scraper_user
+  password: scraper_password
+
+# Export defaults
+export:
+  csv:
+    enabled: true
+    output_directory: output/
+  google_sheets:
+    enabled: false
+    credentials_path: credentials.json
+
